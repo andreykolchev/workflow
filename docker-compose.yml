@@ -1,0 +1,30 @@
+services:
+
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo_user
+      MONGO_INITDB_ROOT_PASSWORD: mongo_pass
+    volumes:
+      - mongo_data:/data/db
+
+  restate:
+    image: docker.restate.dev/restatedev/restate:latest
+    container_name: restate_dev
+    ports:
+      - "8080:8080"
+      - "9070:9070"
+      - "9071:9071"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - restate-data:/var/lib/restate
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  restate-data:

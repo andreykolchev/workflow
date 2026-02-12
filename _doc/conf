@@ -1,0 +1,15 @@
+
+# Restate SDK port (to expose Greeter)
+restate.sdk.http.port=9080
+
+# Where Restate ingress is available
+http://localhost:8080
+
+ktor netty server port: 9000
+
+#service registration address:
+http://host.docker.internal:9080
+
+./gradlew test --tests "com.fee.api.TransactionFeeFeatureTest"
+
+git push --force-with-lease -u origin $(git branch --show-current)

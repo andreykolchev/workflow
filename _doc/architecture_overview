@@ -1,0 +1,17 @@
+Client
+   │
+   ▼
+Ktor Public API  ──────▶  Restate Workflow (FeesWorkflow)
+   │                           │
+   │                           ├─ Step 1: Calculate Fee
+   │                           ├─ Step 2: Charge (simulated)
+   │                           └─ Step 3: Persist to Mongo
+   │
+   ▼
+MongoDB (fees collection)
+
+Key principles:
+- transaction_id = Workflow ID (idempotent + exactly once)
+- Each business step wrapped in ctx.run(...)
+- Mongo persistence occurs inside durable step
+- Charge simulated (replaceable with real gateway call)

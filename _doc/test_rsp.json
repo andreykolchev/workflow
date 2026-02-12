@@ -1,0 +1,10 @@
+{
+  "transaction_id": "txn_001",
+  "amount": 1000,
+  "asset": "USD",
+  "type": "Mobile Top Up",
+  "fee": 1.5,
+  "rate": 0.0015,
+  "description": "Standard fee rate of 0.15%"
+}
+
