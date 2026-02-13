@@ -41,18 +41,19 @@ class FeesWorkflowTest {
     )
 
     val feeCalculatorService = mockk<FeeCalculatorService>()
-    val feeChargerService = mockk<FeeChargerService>()
     val feePersistenceService = mockk<FeePersistenceService>()
 
     @BeforeAll
     fun setup() {
         every { feeCalculatorService.calculate(expectedRequest) } returns expectedResponse
-        every { feeChargerService.charge(expectedResponse) } returns true
         justRun { feePersistenceService.persist(expectedResponse) }
     }
 
     @BindService
-    val workflow = FeesWorkflow(feeCalculatorService, feeChargerService, feePersistenceService)
+    val workflow = FeesWorkflow(feeCalculatorService, feePersistenceService)
+
+    @BindService
+    val service = FeeChargerService()
 
 
     @Test

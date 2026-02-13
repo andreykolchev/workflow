@@ -1,0 +1,6 @@
+2026-02-13 11:43:47 INFO   dev.restate.sdk.core.EndpointRequestHandler - Replying to discovery request with services [FeeChargerService,FeesWorkflow]
+2026-02-13 11:44:02 INFO  [FeesWorkflow/run][inv_1hCjmchZ6E9533syCSJjYx4DZYHFZwJfsS] dev.restate.sdk.core.statemachine.State - Start invocation
+2026-02-13 11:44:02 INFO  [FeeChargerService/charge][inv_1fivo2hhHErU6NSbYUdmbM36obtfVAGCm5] dev.restate.sdk.core.statemachine.State - Start invocation
+Charging 1.5 for txn_001
+2026-02-13 11:44:02 INFO  [FeeChargerService/charge][inv_1fivo2hhHErU6NSbYUdmbM36obtfVAGCm5] dev.restate.sdk.core.statemachine.State - Invocation ended
+2026-02-13 11:44:02 INFO  [FeesWorkflow/run][inv_1hCjmchZ6E9533syCSJjYx4DZYHFZwJfsS] dev.restate.sdk.core.statemachine.State - Invocation ended

@@ -43,7 +43,8 @@ fun Application.module() {
     val restateClient: Client = Client.connect("http://localhost:8080")
     //http://host.docker.internal:9080 service endpoint binding
     RestateHttpServer.listen(endpoint {
-        bind(FeesWorkflow(feeCalculatorService, feeChargerService, feePersistenceService))
+        bind(FeesWorkflow(feeCalculatorService, feePersistenceService))
+        bind(FeeChargerService())
     })
 
     //api

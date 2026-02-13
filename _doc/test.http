@@ -6,7 +6,7 @@ POST http://localhost:9000/transaction/fee
 Content-Type: application/json
 
 {
-  "transaction_id": "txn_001",
+  "transaction_id": "txn_002",
   "amount": 1000,
   "asset": "USD",
   "asset_type": "FIAT",
